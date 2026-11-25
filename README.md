@@ -1,6 +1,13 @@
 # Health Map.ai — Odoo.sh deployment
 
+Repository: <https://github.com/minimaccars/health-map-odoo> (private)
+
 Embeds the live map at <https://healthmap-ai-eight.vercel.app/> in the Odoo website.
+
+![Embedded map preview](docs/embed-preview.png)
+
+Verified 2026-11-25 in headless Chrome: the Vercel site loads inside an iframe,
+renders the Kerala map, and logs no console errors.
 
 ## What is in this folder
 
@@ -21,16 +28,14 @@ frame-ancestors`, so it can be framed. (Checked 2026-11-25.)
 
 ## Odoo.sh deployment
 
-1. The Odoo.sh project must be linked to a GitHub repository
-   (`github.com/odoo-sh/<project>`). Clone it locally or work in the Odoo.sh editor.
-2. Copy the whole `health_map_ai` folder into the **repository root**
-   (next to `__manifest__.py` files of other custom add-ons).
-3. Commit and push to the branch that builds your target:
-   - `staging` → staging build
-   - `production` (or your production branch) → production build
-4. In Odoo: **Apps → Update Apps List → search "Health Map.ai" → Install**.
-5. Open `https://<your-db>.odoo.sh/health-map`.
-6. The menu entry is top-level with sequence 25. Move it in
+1. Sign in at <https://www.odoo.sh> and create a project from this GitHub
+   repository (`minimaccars/health-map-odoo`), branch `production`.
+   Odoo.sh installs its GitHub app on the repository and builds the branch.
+2. If the project already exists, push this repository's `production` branch
+   (or copy the `health_map_ai` folder into the existing project repository).
+3. In Odoo: **Apps → Update Apps List → search "Health Map.ai" → Install**.
+4. Open `https://<your-db>.odoo.sh/health-map`.
+5. The menu entry is top-level with sequence 25. Move it in
    **Website → Site → Menus** if needed.
 
 No Python packages, no API keys, no data migration.
