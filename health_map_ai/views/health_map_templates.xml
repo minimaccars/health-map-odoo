@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="health_map_page" name="Health Map.ai">
+        <t t-call="website.layout">
+            <t t-set="no_header" t-value="1"/>
+            <t t-set="no_footer" t-value="1"/>
+
+            <div class="health_map_embed" t-att-data-map-url="map_url">
+                <style>
+                    .health_map_embed {
+                        position: fixed;
+                        inset: 0;
+                        z-index: 1;
+                        background: #0b1a20;
+                    }
+                    .health_map_embed iframe {
+                        display: block;
+                        width: 100%;
+                        height: 100%;
+                        border: 0;
+                    }
+                    .health_map_embed .health_map_back {
+                        position: fixed;
+                        top: 14px;
+                        left: 14px;
+                        z-index: 2;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                        padding: 7px 12px;
+                        border-radius: 999px;
+                        background: rgba(12, 26, 32, .72);
+                        border: 1px solid rgba(255, 255, 255, .22);
+                        color: #fff;
+                        font: 500 13px/1.2 "DM Sans", system-ui, sans-serif;
+                        text-decoration: none;
+                        backdrop-filter: blur(8px);
+                        -webkit-backdrop-filter: blur(8px);
+                    }
+                    .health_map_embed .health_map_back:hover,
+                    .health_map_embed .health_map_back:focus {
+                        background: rgba(12, 26, 32, .9);
+                        color: #fff;
+                        text-decoration: none;
+                    }
+                    .health_map_embed noscript {
+                        position: absolute;
+                        inset: 0;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 24px;
+                        color: #e8f2f0;
+                        font: 400 15px/1.5 "DM Sans", system-ui, sans-serif;
+                        text-align: center;
+                    }
+                    /* Fallback when a theme ignores no_header / no_footer */
+                    body:has(.health_map_embed) #o_header,
+                    body:has(.health_map_embed) header#top,
+                    body:has(.health_map_embed) footer#bottom,
+                    body:has(.health_map_embed) .o_footer {
+                        display: none !important;
+                    }
+                </style>
+
+                <a class="health_map_back" href="/" aria-label="Back to website">&#8592; Website</a>
+
+                <iframe t-att-src="map_url"
+                        title="Health Map.ai — Kerala and India in 3D"
+                        allow="fullscreen; geolocation; clipboard-write; accelerometer; gyroscope"
+                        allowfullscreen="allowfullscreen"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        loading="eager"></iframe>
+
+                <noscript>
+                    JavaScript is required. Open
+                    <a t-att-href="map_url" target="_blank" rel="noopener">Health Map.ai</a>
+                    directly.
+                </noscript>
+            </div>
+        </t>
+    </template>
+
+</odoo>

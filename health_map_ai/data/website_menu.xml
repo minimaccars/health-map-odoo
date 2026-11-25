@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="menu_health_map" model="website.menu">
+            <field name="name">Health Map</field>
+            <field name="url">/health-map</field>
+            <field name="parent_id" eval="False"/>
+            <field name="website_id" ref="website.default_website"/>
+            <field name="sequence">25</field>
+        </record>
+
+    </data>
+</odoo>
